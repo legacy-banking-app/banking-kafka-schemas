@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "LoanCalculationResult",
+  "namespace": "com.demo.banking.loans",
+  "doc": "Result of loan calculation processing. Field names map to LOAN.CPY.",
+  "fields": [
+    { "name": "loanId",                 "type": "string", "doc": "Maps to LOAN-ID PIC 9(12)" },
+    { "name": "monthlyPayment",         "type": { "type": "bytes", "logicalType": "decimal",
+        "precision": 13, "scale": 2 }, "doc": "Maps to MONTHLY-PAYMENT PIC S9(11)V99" },
+    { "name": "totalInterest",          "type": { "type": "bytes", "logicalType": "decimal",
+        "precision": 13, "scale": 2 }, "doc": "Maps to TOTAL-INTEREST PIC S9(11)V99" },
+    { "name": "effectiveApr",           "type": "double", "doc": "Maps to EFFECTIVE-APR PIC 9(3)V99" },
+    { "name": "calculationTimestampMs", "type": "long",   "logicalType": "timestamp-millis", "doc": "Maps to CALC-TIMESTAMP PIC 9(18)" }
+  ]
+}

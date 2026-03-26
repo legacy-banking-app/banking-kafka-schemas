@@ -1,0 +1,11 @@
+{
+  "type": "record",
+  "name": "BalanceInquiryRequest",
+  "namespace": "com.demo.banking.accounts",
+  "doc": "Request message for account balance inquiries. Field names map to ACCOUNT.CPY and INQUIRY.CPY.",
+  "fields": [
+    { "name": "requestId",          "type": "string", "doc": "Maps to INQUIRY-ID PIC X(36)" },
+    { "name": "accountNumber",      "type": "string", "doc": "Maps to ACCOUNT-NUMBER PIC 9(10)" },
+    { "name": "requestTimestampMs", "type": "long",   "logicalType": "timestamp-millis", "doc": "Maps to INQUIRY-TIMESTAMP PIC 9(18)" }
+  ]
+}

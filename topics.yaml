@@ -1,0 +1,36 @@
+topics:
+  - name: account.transactions
+    partitions: 6
+    replication-factor: 3
+    schema: AccountTransactionEvent
+    config:
+      retention.ms: 604800000        # 7 days
+      cleanup.policy: delete
+
+  - name: account.balance.requests
+    partitions: 3
+    replication-factor: 3
+    schema: BalanceInquiryRequest
+    config:
+      retention.ms: 300000           # 5 minutes
+
+  - name: account.balance.responses
+    partitions: 3
+    replication-factor: 3
+    schema: BalanceInquiryResponse
+    config:
+      retention.ms: 300000
+
+  - name: loan.applications
+    partitions: 6
+    replication-factor: 3
+    schema: LoanApplicationEvent
+    config:
+      retention.ms: 2592000000       # 30 days
+
+  - name: loan.calculations
+    partitions: 3
+    replication-factor: 3
+    schema: LoanCalculationResult
+    config:
+      retention.ms: 2592000000

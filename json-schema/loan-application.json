@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://demo.com/schemas/loan-application.json",
+  "title": "LoanApplicationEvent",
+  "description": "JSON Schema equivalent of the LoanApplicationEvent Avro schema for REST API validation.",
+  "type": "object",
+  "required": [
+    "loanId",
+    "accountNumber",
+    "loanType",
+    "principalAmount",
+    "interestRate",
+    "termMonths",
+    "applicationDate",
+    "status"
+  ],
+  "properties": {
+    "loanId": {
+      "type": "string",
+      "description": "Maps to LOAN-ID PIC 9(12)",
+      "pattern": "^[0-9]{1,12}$"
+    },
+    "accountNumber": {
+      "type": "string",
+      "description": "Maps to LOAN-ACCOUNT-NUMBER PIC 9(10)",
+      "pattern": "^[0-9]{1,10}$"
+    },
+    "loanType": {
+      "type": "string",
+      "description": "Maps to LOAN-TYPE 88-level values PERS/MORT/AUTO",
+      "enum": ["PERSONAL", "MORTGAGE", "AUTO"]
+    },
+    "principalAmount": {
+      "type": "number",
+      "description": "Maps to PRINCIPAL-AMOUNT PIC S9(11)V99",
+      "multipleOf": 0.01
+    },
+    "interestRate": {
+      "type": "number",
+      "description": "Maps to INTEREST-RATE PIC 9(3)V99"
+    },
+    "termMonths": {
+      "type": "integer",
+      "description": "Maps to LOAN-TERM-MONTHS PIC 9(4)",
+      "minimum": 1,
+      "maximum": 9999
+    },
+    "applicationDate": {
+      "type": "string",
+      "description": "ISO 8601 date (maps to APPLICATION-DATE)",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "description": "Current application status"
+    },
+    "sourceSystem": {
+      "type": "string",
+      "description": "Originating system identifier",
+      "default": "COBOL-LOANPROC"
+    }
+  },
+  "additionalProperties": false
+}

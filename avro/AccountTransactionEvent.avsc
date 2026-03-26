@@ -1,0 +1,21 @@
+{
+  "type": "record",
+  "name": "AccountTransactionEvent",
+  "namespace": "com.demo.banking.accounts",
+  "doc": "Emitted by banking-java-gateway on every account transaction. Field names are camelCase equivalents of TRANSACTION.CPY and ACCOUNT.CPY fields.",
+  "fields": [
+    { "name": "transactionId",    "type": "string",  "doc": "Maps to TRANSACTION-ID PIC 9(12)" },
+    { "name": "accountNumber",    "type": "string",  "doc": "Maps to ACCOUNT-NUMBER PIC 9(10)" },
+    { "name": "transactionType",  "type": { "type": "enum", "name": "TransactionType",
+        "symbols": ["DEPOSIT", "WITHDRAWAL", "TRANSFER"],
+        "doc": "Maps to TRANSACTION-TYPE 88-level values DEP/WDR/TRF" }},
+    { "name": "amount",           "type": { "type": "bytes", "logicalType": "decimal",
+        "precision": 13, "scale": 2 }, "doc": "Maps to TRANSACTION-AMOUNT PIC S9(9)V99" },
+    { "name": "currency",         "type": "string",  "default": "USD" },
+    { "name": "timestampEpochMs", "type": "long",    "logicalType": "timestamp-millis" },
+    { "name": "status",           "type": { "type": "enum", "name": "TransactionStatus",
+        "symbols": ["PENDING", "COMPLETED", "REJECTED"],
+        "doc": "Maps to TRANSACTION-STATUS 88-level values P/C/R" }},
+    { "name": "sourceSystem",     "type": "string",  "default": "COBOL-ACCTPROC" }
+  ]
+}

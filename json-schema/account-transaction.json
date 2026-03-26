@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://demo.com/schemas/account-transaction.json",
+  "title": "AccountTransactionEvent",
+  "description": "JSON Schema equivalent of the AccountTransactionEvent Avro schema for REST API validation.",
+  "type": "object",
+  "required": [
+    "transactionId",
+    "accountNumber",
+    "transactionType",
+    "amount",
+    "timestampEpochMs",
+    "status"
+  ],
+  "properties": {
+    "transactionId": {
+      "type": "string",
+      "description": "Maps to TRANSACTION-ID PIC 9(12)",
+      "pattern": "^[0-9]{1,12}$"
+    },
+    "accountNumber": {
+      "type": "string",
+      "description": "Maps to ACCOUNT-NUMBER PIC 9(10)",
+      "pattern": "^[0-9]{1,10}$"
+    },
+    "transactionType": {
+      "type": "string",
+      "description": "Maps to TRANSACTION-TYPE 88-level values DEP/WDR/TRF",
+      "enum": ["DEPOSIT", "WITHDRAWAL", "TRANSFER"]
+    },
+    "amount": {
+      "type": "number",
+      "description": "Maps to TRANSACTION-AMOUNT PIC S9(9)V99",
+      "multipleOf": 0.01
+    },
+    "currency": {
+      "type": "string",
+      "description": "ISO 4217 currency code",
+      "default": "USD",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "timestampEpochMs": {
+      "type": "integer",
+      "description": "Unix epoch milliseconds"
+    },
+    "status": {
+      "type": "string",
+      "description": "Maps to TRANSACTION-STATUS 88-level values P/C/R",
+      "enum": ["PENDING", "COMPLETED", "REJECTED"]
+    },
+    "sourceSystem": {
+      "type": "string",
+      "description": "Originating system identifier",
+      "default": "COBOL-ACCTPROC"
+    }
+  },
+  "additionalProperties": false
+}

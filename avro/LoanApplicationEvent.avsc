@@ -1,0 +1,20 @@
+{
+  "type": "record",
+  "name": "LoanApplicationEvent",
+  "namespace": "com.demo.banking.loans",
+  "doc": "Emitted by banking-java-gateway when a loan application is received. Field names map to LOAN.CPY.",
+  "fields": [
+    { "name": "loanId",           "type": "string",  "doc": "Maps to LOAN-ID PIC 9(12)" },
+    { "name": "accountNumber",    "type": "string",  "doc": "Maps to LOAN-ACCOUNT-NUMBER PIC 9(10)" },
+    { "name": "loanType",         "type": { "type": "enum", "name": "LoanType",
+        "symbols": ["PERSONAL", "MORTGAGE", "AUTO"],
+        "doc": "Maps to LOAN-TYPE 88-level values PERS/MORT/AUTO" }},
+    { "name": "principalAmount",  "type": { "type": "bytes", "logicalType": "decimal",
+        "precision": 13, "scale": 2 }, "doc": "Maps to PRINCIPAL-AMOUNT PIC S9(11)V99" },
+    { "name": "interestRate",     "type": "double",  "doc": "Maps to INTEREST-RATE PIC 9(3)V99" },
+    { "name": "termMonths",       "type": "int",     "doc": "Maps to LOAN-TERM-MONTHS PIC 9(4)" },
+    { "name": "applicationDate",  "type": "int",     "logicalType": "date" },
+    { "name": "status",           "type": "string" },
+    { "name": "sourceSystem",     "type": "string",  "default": "COBOL-LOANPROC" }
+  ]
+}

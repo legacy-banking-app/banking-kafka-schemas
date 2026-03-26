@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "BalanceInquiryResponse",
+  "namespace": "com.demo.banking.accounts",
+  "doc": "Response message for account balance inquiries. Field names map to ACCOUNT.CPY.",
+  "fields": [
+    { "name": "requestId",            "type": "string", "doc": "Maps to INQUIRY-ID PIC X(36)" },
+    { "name": "accountNumber",        "type": "string", "doc": "Maps to ACCOUNT-NUMBER PIC 9(10)" },
+    { "name": "balance",              "type": { "type": "bytes", "logicalType": "decimal",
+        "precision": 13, "scale": 2 }, "doc": "Maps to ACCOUNT-BALANCE PIC S9(11)V99" },
+    { "name": "currency",             "type": "string", "default": "USD", "doc": "Maps to CURRENCY-CODE PIC X(3)" },
+    { "name": "accountStatus",        "type": "string", "doc": "Maps to ACCOUNT-STATUS PIC X(10)" },
+    { "name": "responseTimestampMs",  "type": "long",   "logicalType": "timestamp-millis", "doc": "Maps to RESPONSE-TIMESTAMP PIC 9(18)" }
+  ]
+}
