@@ -90,3 +90,32 @@ banking-kafka-schemas/
 | `totalInterest` | decimal (precision 13, scale 2) | TOTAL-INTEREST | PIC S9(11)V99 | LOAN.CPY |
 | `effectiveApr` | double | EFFECTIVE-APR | PIC 9(3)V99 | LOAN.CPY |
 | `calculationTimestampMs` | timestamp-millis | CALC-TIMESTAMP | PIC 9(18) | LOAN.CPY |
+
+## COBOL-to-Avro field mapping
+
+Complete mapping of all Avro schema fields to their COBOL source fields:
+
+| Avro field | COBOL field | PIC clause | Source copybook |
+|---|---|---|---|
+| `transactionId` | TRANSACTION-ID | PIC 9(12) | TRANSACTION.CPY |
+| `accountNumber` (AccountTransactionEvent) | ACCOUNT-NUMBER | PIC 9(10) | ACCOUNT.CPY |
+| `transactionType` | TRANSACTION-TYPE | 88-level (DEP/WDR/TRF) | TRANSACTION.CPY |
+| `amount` | TRANSACTION-AMOUNT | PIC S9(9)V99 | TRANSACTION.CPY |
+| `status` (AccountTransactionEvent) | TRANSACTION-STATUS | 88-level (P/C/R) | TRANSACTION.CPY |
+| `requestId` | INQUIRY-ID | PIC X(36) | INQUIRY.CPY |
+| `accountNumber` (BalanceInquiryRequest) | ACCOUNT-NUMBER | PIC 9(10) | ACCOUNT.CPY |
+| `requestTimestampMs` | INQUIRY-TIMESTAMP | PIC 9(18) | INQUIRY.CPY |
+| `accountNumber` (BalanceInquiryResponse) | ACCOUNT-NUMBER | PIC 9(10) | ACCOUNT.CPY |
+| `balance` | ACCOUNT-BALANCE | PIC S9(11)V99 | ACCOUNT.CPY |
+| `accountStatus` | ACCOUNT-STATUS | PIC X(10) | ACCOUNT.CPY |
+| `responseTimestampMs` | RESPONSE-TIMESTAMP | PIC 9(18) | ACCOUNT.CPY |
+| `loanId` (LoanApplicationEvent) | LOAN-ID | PIC 9(12) | LOAN.CPY |
+| `accountNumber` (LoanApplicationEvent) | LOAN-ACCOUNT-NUMBER | PIC 9(10) | LOAN.CPY |
+| `loanType` | LOAN-TYPE | 88-level (PERS/MORT/AUTO) | LOAN.CPY |
+| `principalAmount` | PRINCIPAL-AMOUNT | PIC S9(11)V99 | LOAN.CPY |
+| `interestRate` | INTEREST-RATE | PIC 9(3)V99 | LOAN.CPY |
+| `termMonths` | LOAN-TERM-MONTHS | PIC 9(4) | LOAN.CPY |
+| `loanId` (LoanCalculationResult) | LOAN-ID | PIC 9(12) | LOAN.CPY |
+| `monthlyPayment` | MONTHLY-PAYMENT | PIC S9(11)V99 | LOAN.CPY |
+| `totalInterest` | TOTAL-INTEREST | PIC S9(11)V99 | LOAN.CPY |
+| `effectiveApr` | EFFECTIVE-APR | PIC 9(3)V99 | LOAN.CPY |

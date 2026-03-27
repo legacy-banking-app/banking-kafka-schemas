@@ -1,0 +1,13 @@
+{
+  "name": "@fnb/banking-kafka-schemas",
+  "version": "1.0.0",
+  "description": "Avro and JSON schemas for FNB Kafka topics",
+  "scripts": {
+    "validate": "find avro -name '*.avsc' -exec avro-tools compile schema {} /tmp \\;",
+    "lint": "prettier --check 'avro/**/*.avsc' 'json-schema/**/*.json'"
+  },
+  "devDependencies": {
+    "avro-tools": "^1.11.3",
+    "prettier": "^3.0.0"
+  }
+}
